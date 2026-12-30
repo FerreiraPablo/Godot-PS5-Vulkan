@@ -1,219 +1,183 @@
 <div align="center">
 
-# 🎮 GODOT PS5
+# Godot PS5 Runtime (Vulkan 1.4)
+
 <p align="center">
-  <img src="https://godotengine.org/assets/share-image.jpg">
+  <img src="godot-ps5/assets/icon0.png" alt="Godot PS5 Runtime Icon" width="180">
 </p>
 
-### The Godot Engine. Running natively on PlayStation 5 homebrew.
-
-**A real Godot 4.7.2 runtime — not a video player, emulator or graphics mock-up.**
-
-**Built by YAHBALLON** · Powered by the original Godot Engine
+### Godot 4.7.2 running natively on PlayStation 5 homebrew — with **Vulkan 1.4 (`Forward+`)**, 3D rendering, and Jolt Physics.
 
 <p>
-  <a href="https://github.com/Yahballon/PS5_Godot/releases/tag/v0.2.10"><img alt="Latest Release" src="https://img.shields.io/badge/Release-v0.2.10-19C37D?style=for-the-badge&logo=github&logoColor=white"></a>
   <img alt="Godot Version" src="https://img.shields.io/badge/Godot-4.7.2-478CBF?style=for-the-badge&logo=godotengine&logoColor=white">
-  <img alt="Verified FPS" src="https://img.shields.io/badge/PS5_Test-60_FPS-00C9AA?style=for-the-badge">
-  <img alt="Homebrew" src="https://img.shields.io/badge/PS5-HOMEBREW-7C4DFF?style=for-the-badge">
+  <img alt="Vulkan 1.4" src="https://img.shields.io/badge/Vulkan-1.4_RADV-AC162C?style=for-the-badge&logo=vulkan&logoColor=white">
+  <img alt="Renderer" src="https://img.shields.io/badge/Renderer-Forward%2B_%2F_GLES3-00C9AA?style=for-the-badge">
+  <img alt="PS5 Homebrew" src="https://img.shields.io/badge/PS5-HOMEBREW-7C4DFF?style=for-the-badge">
 </p>
 
-<p>
-  <a href="https://github.com/Yahballon/PS5_Godot/actions/workflows/publish-godot-ps5.yml"><img alt="Release workflow" src="https://github.com/Yahballon/PS5_Godot/actions/workflows/publish-godot-ps5.yml/badge.svg"></a>
-  <a href="https://github.com/Yahballon/PS5_Godot/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Yahballon/PS5_Godot/total?label=Downloads&color=brightgreen"></a>
-  <img alt="Open source" src="https://img.shields.io/badge/Source-Available-blue?logo=github">
-</p>
-
-[**⬇️ DOWNLOAD PS5 GODOT**](https://github.com/Yahballon/PS5_Godot/releases/tag/v0.2.10) &nbsp;•&nbsp; [**🏓 PONG**](#-pong) &nbsp;•&nbsp; [**🏃 PLATFORMER**](#-2d-platformer) &nbsp;•&nbsp; [**🛠️ SOURCE**](#-source-code)
-
-**GDScript · GLES3 · Physics2D · DualSense · Native AudioOut · External PCKs**
+**Vulkan 1.4 (Mesa RADV) · Forward+ RenderingDevice · glslang SPIR-V · Jolt & GodotPhysics 2D/3D · DualSense · Native AudioOut · External & Embedded PCKs**
 
 </div>
 
 ---
 
 > [!IMPORTANT]
-> **REAL HARDWARE — REAL 60 FPS.** The original v0.2.10 build was tested on a jailbroken PS5 running firmware 5.10. Both included Godot games maintained ~60 FPS after initial loading: **Pong** and **2D Platformer Starter Kit (Levels 1 and 2)**. This is an experimental community port, not an official Godot or Sony product. Not all PS5 firmwares or Godot features are verified.
-
-## ✨ What works
-
-| | Feature | Status |
-|:--:|---|:--:|
-| 🎮 | **Native PlayStation 5 homebrew title** — PPSA99847 | ✅ Hardware tested |
-| 🧩 | **Real Godot 4.7.2 / GDScript execution** | ✅ Hardware tested |
-| 🖥️ | **GLES3 / GL Compatibility renderer** | ✅ Hardware tested for 2D |
-| 🕹️ | **DualSense input** — analog stick, D-pad, Cross / Circle | ✅ Hardware tested |
-| ⚙️ | **2D physics** — CharacterBody2D and TileMap collision | ✅ Hardware tested |
-| 🔊 | **Native PS5 AudioOut** — real game audio | ✅ Hardware tested |
-| 📦 | **External Godot .pck games** | ✅ Hardware tested |
-| ⚡ | **Buffered logging** — M26 performance breakthrough | ✅ Hardware tested |
-| 🌐 | General Godot compatibility / 3D | 🚧 Not established |
-
-## 🕹️ Sample games
-
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <h3>🏓 PONG</h3>
-      <p><b>Godot GDScript • Canvas2D • 60 FPS</b></p>
-      <p>Play against a bot in a fully native Godot 2D game. Included inside the PS5 homebrew by default — no separate game download required.</p>
-      <p><a href="https://github.com/Yahballon/PS5_Godot/releases/download/v0.2.10/GodotPS5-Pong-v0.2.10.zip"><b>Download Pong ZIP</b></a></p>
-      <p><a href="godot-ps5/samples/pong-smoke/">View Pong project and GDScript</a></p>
-    </td>
-    <td width="50%" align="center">
-      <h3>🏃 2D PLATFORMER</h3>
-      <p><img src="samples/2d-platformer-ps5-source/Icon.png" width="88" alt="2D Platformer Starter Kit game icon"></p>
-      <p><b>2 levels • Real physics • Sound • 60 FPS</b></p>
-      <p>The original MIT-licensed <i>2D Platformer Starter Kit</i>, adapted for PS5 controls, native audio and collision-preserving TileMap performance.</p>
-      <p><a href="https://github.com/Yahballon/PS5_Godot/releases/download/v0.2.10/GodotPS5-M12d-Platformer-v0.2.10.zip"><b>Download Platformer ZIP</b></a></p>
-      <p><a href="samples/2d-platformer-ps5-source/">View editable game source + assets</a></p>
-    </td>
-  </tr>
-</table>
-
-<details>
-<summary><b>🎯 DualSense controls</b></summary>
-
-**Pong:** Left analog stick or D-pad up/down to move the paddle; **X** starts/serves, **Circle** resets the game, and **Options/Start** exits the sample, as implemented in the [real Pong script](godot-ps5/samples/pong-smoke/main.gd).
-
-**Platformer:** Left analog stick / D-pad left and right to move; **X** to jump.
-
-</details>
-
-## 📥 Download & installation
-
-**Latest public release:** [**Godot PS5 v0.2.10 — all files**](https://github.com/Yahballon/PS5_Godot/releases/tag/v0.2.10)
-
-| Download | What you get |
-|---|---|
-| [**PPSA99847.zip**](https://github.com/Yahballon/PS5_Godot/releases/download/v0.2.10/PPSA99847.zip) | **Main PS5 homebrew installer** (22.7 MB). Comes with Pong bundled |
-| [**GodotPS5-Pong-v0.2.10.zip**](https://github.com/Yahballon/PS5_Godot/releases/download/v0.2.10/GodotPS5-Pong-v0.2.10.zip) | Standalone external Pong pack and launcher configuration |
-| [**GodotPS5-M12d-Platformer-v0.2.10.zip**](https://github.com/Yahballon/PS5_Godot/releases/download/v0.2.10/GodotPS5-M12d-Platformer-v0.2.10.zip) | Full external Platformer package with both levels |
-| [pong.pck](https://github.com/Yahballon/PS5_Godot/releases/download/v0.2.10/pong.pck) | Raw Pong game package |
-| [m12d-platformer-asset2201.pck](https://github.com/Yahballon/PS5_Godot/releases/download/v0.2.10/m12d-platformer-asset2201.pck) | Raw Platformer game package |
-| [Source code](https://github.com/Yahballon/PS5_Godot/tree/v0.2.10) | Frozen port source, scripts, samples, and editable original Platformer assets |
-
-### 1. Install the engine
-
-Install **PPSA99847.zip** on a compatible jailbroken PS5 using a supported homebrew installer. Launch **Godot PS5** to play **Pong**, which is bundled by default.
-
-> [!NOTE]
-> This is a **PS5 homebrew** package, not an official retail PS5 PKG. The two downloadable samples are **Godot PCK data**, not separate PS5 title IDs.
-
-### 2. Install another game
-
-Download the Platformer ZIP, extract it and copy the **contents** of the <code>GodotPS5</code> folder to <code>/data/GodotPS5/</code> on the console.
-
-~~~text
-/data/GodotPS5/
-├── games/
-│   ├── m12d-platformer-asset2201.pck
-│   └── pong.pck                 # optional external Pong
-├── launch.txt                  # m12d-platformer-asset2201.pck
-├── gles3-runtime.log
-├── gles3-stdout.log
-└── gles3-stderr.log
-~~~
-
-To launch the Platformer, put this exact line into <code>/data/GodotPS5/launch.txt</code>:
-
-~~~text
-m12d-platformer-asset2201.pck
-~~~
-
-Restart the homebrew. To go back to **bundled Pong**, simply **delete or rename <code>launch.txt</code>**, then restart the app. To choose any other compatible pack, place its filename under <code>games/</code> and reference that basename from <code>launch.txt</code>.
-
-### 3. Keep the 60 FPS performance fix
-
-> [!WARNING]
-> **Don't switch the logs back to unbuffered mode.** The critical M26 improvement uses **128 KiB buffered stdout and stderr** to prevent heavy synchronous disk I/O from stalling the render thread. Leave <code>/data/GodotPS5/m26_log_mode.txt</code> **absent** (or remove an old file containing <code>unbuffered</code>). Keep <code>present_mode.txt</code> absent or set to <code>vsync</code>.
-
-Buffered logs are written in batches. If the app is forcibly stopped, the newest stdout/stderr entries may not have reached the disk yet. The runtime log records which I/O mode was selected.
-
-## 📊 Real PS5 performance
-
-<div align="center">
-
-| Hardware test | Steady measured performance | Result |
-|---|---|---|
-| 🏓 **Pong** · TAR #46 | **9 × 300 frames / 5s** (45 s) | ✅ ~60 FPS, zero ≥80ms stalls after warmup |
-| 🏃 **Platformer** · TAR #47 | **5 × ~300 frames / 5s** (25 s) | ✅ ~60 FPS, both levels loaded, no repeated stalls |
-
-</div>
-
-These are measurements from a **real PS5 on firmware 5.10**, with signed v0.2.10 and buffered logging active. There were short initial startup hitches. Longer sessions, more third-party games, save behavior across titles and 3D rendering need separate validation.
-
-Read the detailed reports: [**Pong / M26**](godot-ps5/M26_PERFORMANCE.md) · [**Platformer / M27**](godot-ps5/M27_PLATFORMER_ACCEPTANCE.md) · [**All milestones**](godot-ps5/MILESTONES.md).
-
-## 🧰 Source code
-
-**This release includes real development source — not just binaries.**
-
-| Folder | Contents |
-|---|---|
-| [<code>godot-ps5/engine/</code>](godot-ps5/engine/) | Native Godot PS5 platform support, DisplayServer and audio/input integration |
-| [<code>godot-ps5/native/</code>](godot-ps5/native/) | PS5 launcher, OpenGL/EGL connection, M26 buffered logging |
-| [<code>godot-ps5/scripts/</code>](godot-ps5/scripts/) | Engine source patches, PS5 build/staging tools |
-| [<code>godot-ps5/gpu-probe/</code>](godot-ps5/gpu-probe/) | Community GPU/OpenGL bring-up and diagnostic tooling |
-| [<code>godot-ps5/tests/</code>](godot-ps5/tests/) | Host regression and source integration tests |
-| [<code>godot-ps5/samples/pong-smoke/</code>](godot-ps5/samples/pong-smoke/) | Fully editable Pong project, GDScript, packer |
-| [<code>samples/2d-platformer-ps5-source/</code>](samples/2d-platformer-ps5-source/) | Full upstream Platformer scenes, scripts, graphics, audio and PS5 adapters |
-| [<code>godot-ps5/samples/m12-platformer-2201/</code>](godot-ps5/samples/m12-platformer-2201/) | Reproducible Platformer preparation and PCK packaging scripts |
-| [<code>.github/workflows/</code>](.github/workflows/) | Source-import, sample packaging and release automation |
-
-<details>
-<summary><b>🔨 Build details and verified source revisions</b></summary>
-
-The original upstream **Godot 4.7.2 engine source is fetched when compiling** rather than embedded in this repository. The port requires a Linux toolchain including Clang 18, the community PS5 payload SDK, PS5 OpenGL support and the pinned native Godot build environment.
-
-- Frozen, hardware-confirmed port: [tmp_lap M26 commit <code>39edf0e</code>](https://github.com/Yahballon/tmp_lap/commit/39edf0e42adbfa367cb08a22f3eed8c19030a769).
-- Native cross-compile example: [M26 original PS5 build](https://github.com/Yahballon/tmp_lap/actions/runs/40131425332).
-- Godot upstream: [<code>4.7.2-stable</code>](https://github.com/godotengine/godot/tree/4.7.2-stable).
-- Original MIT Platformer: [AdilDevStuff / G2P Studios, commit <code>a48fc99</code>](https://github.com/AdilDevStuff/2D-Platformer-Starter-Kit/tree/a48fc994cbcb168be472df84f2e13b55d2a2792f).
-- [Build notes](godot-ps5/ENGINE_PORTING.md) · [graphics notes](godot-ps5/GRAPHICS_BRINGUP.md) · [source provenance](SOURCE_PROVENANCE.md).
-
-The [publishing workflow](.github/workflows/publish-godot-ps5.yml) recreates the two sample PCKs and publishes the **unchanged, hardware-tested PS5 installer** after verifying its checksum. It does **not** silently rebuild a different engine.
-
-**Installer SHA-256:**
-
-~~~text
-e5d9e2107424cc949bdaae59a6afd7e6c66be5bc15ebeab5afd564e714ffcf2e  PPSA99847.zip
-~~~
-
-</details>
-
-## 🗺️ Project status & roadmap
-
-- [x] Genuine Godot 4.7.2 engine executing on PS5
-- [x] GLES3 / Godot 2D renderer and live GDScript
-- [x] DualSense input, 2D collisions, native audio
-- [x] Loading external <code>.pck</code> projects
-- [x] **Sustained 60 FPS in Pong and the 2D Platformer**
-- [x] Open-source GitHub release with both playable game packages
-- [ ] Longer multi-game and multi-hour endurance testing
-- [ ] Broader Godot 4.x project compatibility
-- [ ] More 2D examples and improved diagnostic UX
-- [ ] Investigate other rendering workloads and possible 3D support
-
-## ❤️ Credits, licenses & acknowledgements
-
-- **PS5 port / integration:** [YAHBALLON](https://github.com/Yahballon).
-- **Engine:** [Godot Engine](https://godotengine.org/), © Godot contributors, MIT license.
-- **Platformer:** [2D Platformer Starter Kit](https://github.com/AdilDevStuff/2D-Platformer-Starter-Kit), © **G2P Studios / AdilDevStuff**, MIT licensed. Includes assets credited to **Kenney.nl** and sounds made with **Gdfxr**. Upstream license and original game source are included.
-- **Homebrew stack:** PS5 payload SDK, the community OpenGL/AGC project and PS5-DevBridge contributors.
-
-The root project uses a **GPL-3.0 license**, while the Godot platform overlay and the MIT-licensed third-party game retain their own licenses and file-level notices. See [LICENSE](LICENSE), [godot-ps5/LICENSE](godot-ps5/LICENSE) and [original Platformer LICENSE](samples/2d-platformer-ps5-source/LICENSE). No Sony firmware or proprietary Sony SDK binaries are part of the published source.
+> **REAL PS5 HARDWARE — FULL 3D FORWARD+ AT 60 FPS.**
+> Built on top of [**Yahballon/PS5_Godot**](https://github.com/Yahballon/PS5_Godot) and [**mihawk-99/PS5_Vulkan**](https://github.com/mihawk-99/PS5_Vulkan) (Mesa 26.2.0 RADV), this fork extends the PlayStation 5 Godot 4.7.2 port from 2D GLES3 into a **native Vulkan 1.4 `Forward+` 3D engine**. Tested on real PS5 hardware running a full 1.8 GB 3D game (*Nocturne '84* with Jolt Physics, PBR, volumetric fog, shadows, and audio) at **60 FPS on High settings** (with occasional first-run shader compilation hitches that cache to disk in `/data/GodotPS5/radv-shader-cache`).
+>
+> This is an unofficial open-source community homebrew project, not affiliated with or endorsed by Sony Interactive Entertainment or the Godot Foundation.
 
 ---
 
-<div align="center">
+## ✨ What's New in This Fork
 
-### Built with ❤️ for the PS5 homebrew community.
+| Feature | Upstream `PS5_Godot` v0.2.10 | **`Godot-PS5-Vulkan`** |
+|---|---|---|
+| **Graphics API** | OpenGL 4.6 (`gl_compatibility` / GLES3) | **Vulkan 1.4 via Mesa RADV (`Forward+`)** + 3D GLES3 option |
+| **3D Rendering** | Disabled (`disable_3d=yes`) | **Enabled (`GODOT_MODULE_SET=3d`, full `RenderingDevice`)** |
+| **Shader Compiler** | GLSL (Mesa Gallium) | **Built-in `glslang` GLSL → SPIR-V + RADV ACO** |
+| **WSI / Display** | `ps5-opengl` EGL | **Native `VK_KHR_display` on PS5 VideoOut (`1920×1080 @ 60 Hz`)** |
+| **Memory & Threads** | Fixed 256 MB GL arena + static `libc.a` | **`libps5platform.a` direct-memory multi-arena heap + 2 MiB thread stacks** |
+| **Syscall Safety** | Static `libc.a` included raw `syscall` stubs | **Verified 0 raw `0f 05` `syscall` instructions** (no `SYSTEM_ILLEGAL_FUNCTION_CALL`) |
+| **Physics** | GodotPhysics2D | **Jolt Physics 3D + GodotPhysics3D + GodotPhysics2D** |
+| **Audio & Media** | Native PS5 AudioOut | **AudioOut + Ogg/Vorbis + `AudioStreamSynchronized` (`interactive_music`)** |
+| **Assets & UI** | TextServerFallback + FreeType (basic GUI) | **Full GUI (`disable_advanced_gui=no`), FreeType, glTF, WebP, JPG, BMP, SVG, Navigation 2D/3D, Noise, Regex, Zip** |
+| **Shader Cache** | Godot cache only | **Persistent RADV pipeline cache (`/data/GodotPS5/radv-shader-cache`)** |
 
-**GODOT PS5 · by YAHBALLON**
+---
 
-**[⬇️ Get v0.2.10](https://github.com/Yahballon/PS5_Godot/releases/tag/v0.2.10) · [⭐ Star on GitHub](https://github.com/Yahballon/PS5_Godot) · [📜 Milestones](godot-ps5/MILESTONES.md)**
+## 🏗️ Architecture
 
-<sub>Unofficial community port · Firmware 5.10 hardware-verified · 2D games at ~60 FPS after warmup</sub>
+```text
+  Godot 4.7.2 Game (.pck, GDScript, 3D scenes, Jolt Physics)
+        │
+  Godot Forward+ RenderingDevice + built-in glslang (GLSL → SPIR-V)
+        │
+  DisplayServerPS5 + RenderingContextDriverVulkanPS5 (VK_KHR_display)
+        │  Volk initialized via volkInitializeCustom(vk_icdGetInstanceProcAddr)
+  Mesa 26.2.0 RADV + ACO + NIR (libvulkan_radeon.ps5.a, statically linked)
+        │
+  PS5 VideoOut WSI (VK_KHR_display) + sceAgcDriverSubmitDcb
+        │
+  PS5 Payload SDK Fork (libps5platform.a: direct-memory heap, 2 MiB stacks, POSIX layer)
+        │
+  PlayStation 5 Hardware (AMD RDNA 2 / NAVI21)
+```
 
-</div>
+### Key Implementation Files
+- [`godot-ps5/engine/platform/ps5/rendering_context_driver_vulkan_ps5.h`](godot-ps5/engine/platform/ps5/rendering_context_driver_vulkan_ps5.h) / [`.cpp`](godot-ps5/engine/platform/ps5/rendering_context_driver_vulkan_ps5.cpp) — `VK_KHR_display` surface creation selecting `1920×1080 @ 60 Hz` (falling back to the first available VideoOut mode).
+- [`godot-ps5/engine/platform/ps5/display_server_ps5.h`](godot-ps5/engine/platform/ps5/display_server_ps5.h) / [`.cpp`](godot-ps5/engine/platform/ps5/display_server_ps5.cpp) — Unified PS5 `DisplayServer` supporting both `vulkan` (`RendererCompositorRD`) and `opengl3` (`RasterizerGLES3`), plus `sceSystemServiceHideSplashScreen()`.
+- [`godot-ps5/scripts/patch_ps5_volk.py`](godot-ps5/scripts/patch_ps5_volk.py) — Routes Godot's Volk loader directly to RADV's static `vk_icdGetInstanceProcAddr` without `dlopen`.
+- [`godot-ps5/native/vulkan_main.cpp`](godot-ps5/native/vulkan_main.cpp) — Standalone Vulkan launcher with M26 128 KiB buffered stdout/stderr, persistent RADV shader cache (`MESA_DISK_CACHE_DIR`), and external/bundled `.pck` selection.
+- [`godot-ps5/scripts/build-engine.sh`](godot-ps5/scripts/build-engine.sh) — Adds `GODOT_MODULE_SET=3d` and `GODOT_PS5_NATIVE_VULKAN=1` build modes.
+- [`godot-ps5/scripts/link_vulkan_app.sh`](godot-ps5/scripts/link_vulkan_app.sh) — Links Godot 4.7.2 + unmodified `libvulkan_radeon.ps5.a` + `libps5platform.a`, resolves Mesa/C++ weak dispatch hooks to `NULL`, strips raw-syscall objects (`mman.o`, `mount.o`, `syscalls.o`), converts to PS5 ELF, and signs `eboot.bin`.
+- [`godot-ps5/scripts/link_3d_app.sh`](godot-ps5/scripts/link_3d_app.sh) — Companion 3D GLES3 (`ps5-opengl`) link script with the same raw-syscall fix.
+
+---
+
+## 📦 Running External `.pck` Games on PS5
+
+1. Install the built `PPSA99849.zip` (or FPKG built with [PSVIETHOA-FPKG-Builder](https://github.com/thanhsondev/PSVIETHOA-FPKG-Builder)) on a compatible jailbroken PS5.
+2. Export your Godot project as a **Godot 4.7.x** `.pck` (`GDPC` format v2–4, `major == 4`, `minor <= 7` — Godot 4.8+ packs are rejected by the pack header check).
+3. Copy your `.pck` to `/data/GodotPS5/games/` and write its exact filename into `/data/GodotPS5/launch.txt`:
+
+```text
+/data/GodotPS5/
+├── games/
+│   └── MyGame.pck
+├── launch.txt                 # single line: MyGame.pck
+├── radv-shader-cache/         # created automatically by RADV
+├── userdata/                  # Godot user:// saves & settings
+├── vulkan-runtime.log
+├── vulkan-stdout.log
+└── vulkan-stderr.log
+```
+
+> [!TIP]
+> **Keep `/data/GodotPS5/m26_log_mode.txt` absent** so M26 128 KiB buffered stdout/stderr stays enabled. Only write `unbuffered` to `m26_log_mode.txt` temporarily when debugging a crash.
+
+---
+
+## 🔨 Building From Source (Linux / WSL Ubuntu)
+
+### Prerequisites
+- Linux or WSL Ubuntu (`x86_64`) with:
+  ```bash
+  sudo apt-get install -y clang-18 llvm-18 lld-18 libclang-rt-18-dev \
+    libclang-18-dev libclc-18-dev libllvmspirvlib-18-dev spirv-tools \
+    spirv-tools-dev glslang-dev glslang-tools meson ninja-build scons \
+    python3 python3-mako python3-yaml bison flex git curl wget unzip rsync cmake make
+  ```
+
+### 1. Build RADV 1.4 (`libvulkan_radeon.ps5.a`) and `PS5_PayloadSDK`
+```bash
+mkdir -p ~/ps5-vulkan-build && cd ~/ps5-vulkan-build
+git clone https://github.com/mihawk-99/PS5_Vulkan.git
+git clone https://github.com/mihawk-99/PS5_PayloadSDK.git
+git clone https://github.com/mihawk-99/PS5_Mesa.git
+
+cd PS5_Vulkan
+BUILD_JOBS=$(nproc) bash tools/setup-native-dependencies.sh
+BUILD_JOBS=$(nproc) bash tools/build-radv.sh release
+```
+
+### 2. Cross-Compile Godot 4.7.2 with Vulkan 1.4 + 3D + Jolt
+```bash
+mkdir -p ~/godot-ps5-vulkan-build
+git clone --depth=1 --branch 4.7.2-stable https://github.com/godotengine/godot.git \
+  ~/godot-ps5-vulkan-build/godot
+
+export GODOT_SOURCE=~/godot-ps5-vulkan-build/godot
+export PS5_PAYLOAD_SDK=~/ps5-vulkan-build/PS5_Vulkan/.deps/native/ps5-payload-sdk
+export GODOT_MODULE_SET=3d
+export GODOT_PS5_DISPLAY_EXPERIMENT=1
+export GODOT_PS5_NATIVE_VULKAN=1
+export GODOT_PS5_AUDIOOUT=1
+export BUILD_JOBS=$(nproc)
+
+bash godot-ps5/scripts/build-engine.sh
+```
+
+### 3. Link, Sign, and Package `PPSA99849`
+```bash
+bash godot-ps5/scripts/link_vulkan_app.sh
+```
+This outputs `build/PPSA99849/` and `build/PPSA99849.zip` (with `eboot.bin` and `libc.prx` signed and verified).
+
+### 4. Optional: Build a PS5 Debug FPKG
+Using [PSVIETHOA-FPKG-Builder](https://github.com/thanhsondev/PSVIETHOA-FPKG-Builder)'s `fpkg-cli`:
+```bash
+fpkg-cli build --source build/PPSA99849 --output build/fpkg --no-sony-sdk --overwrite
+```
+
+---
+
+## ⚠️ Known Limitations & Notes
+
+- **First-run shader compilation stutter**: Complex 3D Forward+ games compile GLSL → SPIR-V → RADV ACO pipelines on first encounter. Pipelines persist in `/data/GodotPS5/radv-shader-cache`, making subsequent runs much smoother.
+- **Godot 4.7.x PCK format**: Export games with Godot `4.7.2` (packs from 4.8+ are rejected by `pack_header_compatible()`).
+- **DualSense input**: Left/right sticks, L2/R2 analog triggers, face buttons, shoulders, D-pad, L3/R3, Options, and Touchpad click (`JOY_BUTTON_TOUCHPAD` = 20) are mapped. Haptics/vibration and Create/Share are not yet wired in `pad_ps5.cpp`.
+- **Single-display mode**: Currently prefers `1920×1080 @ 59.94 Hz` via `VK_KHR_display` (4K and 1440p modes are also exposed by `PS5_Vulkan` and selectable in `rendering_context_driver_vulkan_ps5.cpp`).
+
+---
+
+## 🙏 Credits, Attributions & Thanks
+
+This project stands squarely on the shoulders of the PS5 homebrew and open-source communities. Huge thanks to every author and contributor whose work made native Vulkan 1.4 Godot 3D on PS5 possible:
+
+- **[YAHBALLON](https://github.com/Yahballon)** — Author of [**PS5_Godot**](https://github.com/Yahballon/PS5_Godot) and [**PS5-DevBridge**](https://github.com/Yahballon/PS5-DevBridge). Built the entire upstream Godot 4.7.2 PS5 platform overlay (`OS_PS5`, `DisplayServerPS5`, `FileAccessPS5`, `AudioDriverPS5`, `pad_ps5`, M26 buffered logging, weak-TLS resolution, and PS5 bring-up tooling) that this fork builds directly on.
+- **[Mihawk-99](https://github.com/mihawk-99)** — Author of [**PS5_Vulkan**](https://github.com/mihawk-99/PS5_Vulkan), [**PS5_Mesa**](https://github.com/mihawk-99/PS5_Mesa), and [**PS5_PayloadSDK**](https://github.com/mihawk-99/PS5_PayloadSDK). Engineered the native Mesa 26.2.0 RADV Vulkan 1.4 driver, `VK_KHR_display` VideoOut WSI, and `libps5platform.a` direct-memory heap & POSIX layer that unlocked real 3D Forward+ rendering on PS5.
+- **[BlackBearReloaded](https://github.com/blackbearreloaded)** — Author of [**ps5-opengl**](https://github.com/blackbearreloaded/ps5-opengl) and `ps5-native-app-boilerplate`, which provided the PS5 native CRT/build foundation and OpenGL 4.6 SDK used in the GLES3 path.
+- **[John Törnblom & ps5-payload-dev](https://github.com/ps5-payload-dev/sdk)** — Authors of the open-source PS5 payload SDK and LLVM cross-compilation toolchain.
+- **[Nguyễn Thanh Sơn](https://github.com/thanhsondev), Ngô Phi Phương & [Drakmor](https://github.com/drakmor)** — Authors of [**PSVIETHOA-FPKG-Builder**](https://github.com/thanhsondev/PSVIETHOA-FPKG-Builder) and **LibProsperoPkg**, used for PS5 debug FPKG packaging and verification.
+- **[Godot Engine](https://godotengine.org/) contributors** — Upstream Godot `4.7.2-stable` engine (MIT license), plus **Jolt Physics** (MIT) and **Khronos glslang / Volk**.
+- **[G2P Studios / AdilDevStuff](https://github.com/AdilDevStuff/2D-Platformer-Starter-Kit)** and **[Kenney.nl](https://kenney.nl/)** — Included MIT-licensed 2D Platformer Starter Kit sample assets.
+
+---
+
+## 📄 Licenses
+
+- This repository is distributed under the **GPL-3.0-or-later** license ([LICENSE](LICENSE)), matching both `Yahballon/PS5_Godot` and `mihawk-99/PS5_Vulkan` / `PS5_Mesa`.
+- The Godot PS5 platform overlay under [`godot-ps5/engine/platform/ps5/`](godot-ps5/engine/platform/ps5/) retains its **MIT** license ([`godot-ps5/LICENSE`](godot-ps5/LICENSE)).
+- The included sample game under [`samples/2d-platformer-ps5-source/`](samples/2d-platformer-ps5-source/) retains its **MIT** license ([LICENSE](samples/2d-platformer-ps5-source/LICENSE)).
+- No proprietary Sony SDK headers or retail firmware binaries are included in this repository.

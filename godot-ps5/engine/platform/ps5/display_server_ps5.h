@@ -9,6 +9,10 @@
 #ifdef GODOT_PS5_NATIVE_GLES3
 #include "graphics_hooks_ps5.h"
 #endif
+#ifdef VULKAN_ENABLED
+#include "rendering_context_driver_vulkan_ps5.h"
+#include "servers/rendering/rendering_device.h"
+#endif
 
 class DisplayServerPS5 final : public DisplayServerHeadless {
     GDSOFTCLASS(DisplayServerPS5, DisplayServerHeadless);
@@ -25,28 +29,35 @@ class DisplayServerPS5 final : public DisplayServerHeadless {
         int64_t p_parent_window,
         Error &r_error);
 
+    Size2i display_size = Size2i(1920, 1080);
+#ifdef VULKAN_ENABLED
+    RenderingContextDriverVulkanPS5 *rendering_context = nullptr;
+    RenderingDevice *rendering_device = nullptr;
+#endif
+
 public:
     static void register_ps5_driver();
     String get_name() const override { return "ps5"; }
     int get_screen_count() const override { return 1; }
     int get_primary_screen() const override { return 0; }
     Point2i screen_get_position(int p_screen = DisplayServerEnums::SCREEN_OF_MAIN_WINDOW) const override { return Point2i(); }
-    Size2i screen_get_size(int p_screen = DisplayServerEnums::SCREEN_OF_MAIN_WINDOW) const override { return Size2i(1920, 1080); }
-    Rect2i screen_get_usable_rect(int p_screen = DisplayServerEnums::SCREEN_OF_MAIN_WINDOW) const override { return Rect2i(Point2i(), Size2i(1920, 1080)); }
+    Size2i screen_get_size(int p_screen = DisplayServerEnums::SCREEN_OF_MAIN_WINDOW) const override { return display_size; }
+    Rect2i screen_get_usable_rect(int p_screen = DisplayServerEnums::SCREEN_OF_MAIN_WINDOW) const override { return Rect2i(Point2i(), display_size); }
     int screen_get_dpi(int p_screen = DisplayServerEnums::SCREEN_OF_MAIN_WINDOW) const override { return 96; }
-    float screen_get_refresh_rate(int p_screen = DisplayServerEnums::SCREEN_OF_MAIN_WINDOW) const override { return SCREEN_REFRESH_RATE_FALLBACK; }
+    float screen_get_refresh_rate(int p_screen = DisplayServerEnums::SCREEN_OF_MAIN_WINDOW) const override { return 60.0f; }
 
     Vector<DisplayServerEnums::WindowID> get_window_list() const override;
     int window_get_current_screen(DisplayServerEnums::WindowID p_window = DisplayServerEnums::MAIN_WINDOW_ID) const override { return 0; }
-    Size2i window_get_size(DisplayServerEnums::WindowID p_window = DisplayServerEnums::MAIN_WINDOW_ID) const override { return Size2i(1920, 1080); }
-    Size2i window_get_size_with_decorations(DisplayServerEnums::WindowID p_window = DisplayServerEnums::MAIN_WINDOW_ID) const override { return window_get_size(p_window); }
-#ifdef GODOT_PS5_NATIVE_GLES3
-    // A real EGL surface is opened by the PS5 graphics hooks in create_func.
+    Size2i window_get_size(DisplayServerEnums::WindowID p_window = DisplayServerEnums::MAIN_WINDOW_ID) const override { return display_size; }
+    Size2i window_get_size_with_decorations(DisplayServerEnums::WindowID p_window = DisplayServerEnums::MAIN_WINDOW_ID) const override { return display_size; }
+#if defined(GODOT_PS5_NATIVE_GLES3) || defined(VULKAN_ENABLED)
     bool window_can_draw(DisplayServerEnums::WindowID p_window = DisplayServerEnums::MAIN_WINDOW_ID) const override {
         return p_window == DisplayServerEnums::MAIN_WINDOW_ID && context_ready;
     }
     bool can_any_window_draw() const override { return context_ready; }
+#ifdef GODOT_PS5_NATIVE_GLES3
     void swap_buffers() override;
+#endif
     ~DisplayServerPS5() override;
     static bool context_ready;
 #else

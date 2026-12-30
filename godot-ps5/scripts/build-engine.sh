@@ -13,6 +13,9 @@ python3 "$root/scripts/patch_ps5_setup_trace.py" "$GODOT_SOURCE"
 python3 "$root/scripts/patch_ps5_post_settings_trace.py" "$GODOT_SOURCE"
 python3 "$root/scripts/patch_ps5_userdata.py" "$GODOT_SOURCE"
 python3 "$root/scripts/patch_ps5_dir_access.py" "$GODOT_SOURCE"
+if [[ "${GODOT_PS5_NATIVE_VULKAN:-0}" == "1" ]]; then
+  python3 "$root/scripts/patch_ps5_volk.py" "$GODOT_SOURCE"
+fi
 # M17: experimental native GLES3 profiling only. The original Godot source
 # and known-good headless/scene-bridge builds remain unchanged.
 if [[ "${GODOT_PS5_M17_PHASE_PROFILE:-0}" == "1" ]]; then
@@ -58,8 +61,45 @@ case "${GODOT_MODULE_SET:-smoke}" in
     ;;
   full)
     ;;
+  3d)
+    # General 3D + 2D runtime for GLES3 (Compatibility) games, omitting
+    # editor/XR/lightmapper/Embree modules that break PS5 static linking.
+    module_flags=(modules_enabled_by_default=no
+                  module_gdscript_enabled=yes
+                  module_text_server_fb_enabled=yes
+                  module_text_server_adv_enabled=no
+                  module_freetype_enabled=yes
+                  builtin_freetype=yes
+                  module_godot_physics_2d_enabled=yes
+                  disable_physics_2d=no
+                  module_godot_physics_3d_enabled=yes
+                  disable_physics_3d=no
+                  module_jolt_physics_enabled=yes
+                  module_navigation_2d_enabled=yes
+                  module_navigation_3d_enabled=yes
+                  module_ogg_enabled=yes
+                  module_vorbis_enabled=yes
+                  module_interactive_music_enabled=yes
+                  module_jpg_enabled=yes
+                  module_webp_enabled=yes
+                  module_bmp_enabled=yes
+                  module_svg_enabled=yes
+                  module_regex_enabled=yes
+                  module_noise_enabled=yes
+                  module_zip_enabled=yes
+                  module_gltf_enabled=yes
+                  module_embree_enabled=no
+                  module_raycast_enabled=no
+                  module_lightmapper_rd_enabled=no
+                  module_openxr_enabled=no
+                  module_mobile_vr_enabled=no
+                  module_webxr_enabled=no
+                  disable_3d=no
+                  disable_xr=yes
+                  disable_advanced_gui=no)
+    ;;
   *)
-    echo 'GODOT_MODULE_SET must be smoke or full' >&2
+    echo 'GODOT_MODULE_SET must be smoke, 3d, or full' >&2
     exit 2
     ;;
 esac
@@ -89,7 +129,14 @@ fi
 # Only CI's opt-in GLES3 archive gate can change this default.
 gl_backend=no
 if [[ "${GODOT_PS5_GLES3_ARCHIVES:-0}" == "1" ]]; then gl_backend=yes; fi
+vk_backend=no
+volk_flag=no
+if [[ "${GODOT_PS5_NATIVE_VULKAN:-0}" == "1" ]]; then
+  vk_backend=yes
+  volk_flag=yes
+  module_flags+=(module_glslang_enabled=yes)
+fi
 scons platform=ps5 target=template_debug library_type=static_library \
-    arch=x86_64 lto=none vulkan=no opengl3="$gl_backend" d3d12=no metal=no \
+    arch=x86_64 lto=none vulkan="$vk_backend" use_volk="$volk_flag" opengl3="$gl_backend" d3d12=no metal=no \
     module_mono_enabled=no use_llvm=yes disable_path_overrides=no "${module_flags[@]}" -j"$jobs"
 echo 'Engine archive build completed: NOT an installable PS5 title.'

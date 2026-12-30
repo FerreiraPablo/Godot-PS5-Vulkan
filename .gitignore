@@ -1,0 +1,11 @@
+# Build outputs and packaging artifacts
+/build/
+*.zip
+*.pkg
+*.elf
+*.self
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -7,7 +7,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <string>
-#ifdef GODOT_PS5_NATIVE_GLES3
+#if defined(GODOT_PS5_NATIVE_GLES3) || defined(GODOT_PS5_NATIVE_VULKAN)
 #include <fcntl.h>
 extern "C" int sceKernelOpen(const char *, int, int);
 extern "C" long sceKernelRead(int, void *, size_t);
@@ -72,6 +72,27 @@ extern "C" int godot_ps5_run_pack(const char *requested) {
         }
         std::printf("GODOT_PS5_M18_AUDIO_AB_MODE mode=%s\n",
             dummy_audio?"dummy":"native_audioout");
+#elif defined(GODOT_PS5_NATIVE_VULKAN)
+        char display_opt[] = "--display-driver";
+        char display_name[] = "ps5";
+        char driver_opt[] = "--rendering-driver";
+        char driver_name[] = "vulkan";
+        char method_opt[] = "--rendering-method";
+        char method_name[] = "forward_plus";
+        char audio_opt[] = "--audio-driver";
+        char audio_driver_dummy[] = "Dummy";
+        char *args[10] = {display_opt, display_name, driver_opt, driver_name,
+                         method_opt, method_name, main_pack,
+                         const_cast<char *>(pack.c_str())};
+        constexpr int count = 8;
+        int m18_count = count;
+        const bool dummy_audio = m18_dummy_audio_requested();
+        if (dummy_audio) {
+            args[m18_count++] = audio_opt;
+            args[m18_count++] = audio_driver_dummy;
+        }
+        std::printf("GODOT_PS5_VK_AUDIO_MODE mode=%s\n",
+            dummy_audio ? "dummy" : "native_audioout");
 #else
         char headless[] = "--headless";
         char *args[] = {headless, main_pack, const_cast<char *>(pack.c_str())};
@@ -80,7 +101,7 @@ extern "C" int godot_ps5_run_pack(const char *requested) {
 
         std::fprintf(stderr, "[GodotPS5 PHASE 0.2.11] BEFORE_MAIN_SETUP\n");
         std::fflush(stderr);
-        #ifdef GODOT_PS5_NATIVE_GLES3
+#if defined(GODOT_PS5_NATIVE_GLES3) || defined(GODOT_PS5_NATIVE_VULKAN)
         const Error err = Main::setup("godot.ps5", m18_count, args);
 #else
         const Error err = Main::setup("godot.ps5", count, args);

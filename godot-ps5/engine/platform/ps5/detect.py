@@ -16,9 +16,11 @@ def get_opts():
     return []
 
 def get_flags():
+    native_vulkan = os.environ.get("GODOT_PS5_NATIVE_VULKAN") == "1"
     return {
         "arch": "x86_64", "target": "template_debug",
-        "vulkan": False,
+        "vulkan": native_vulkan,
+        "use_volk": native_vulkan,
         # Still false by default. The separate GLES3 *archive-only* CI test
         # explicitly opts in; PPSA99843 and PPSA99845 do not.
         "opengl3": os.environ.get("GODOT_PS5_GLES3_ARCHIVES") == "1",
@@ -61,6 +63,11 @@ def configure(env):
         env.Append(CPPDEFINES=["GODOT_PS5_SCENE_PREVIEW"])
     if os.environ.get("GODOT_PS5_AUDIOOUT") == "1":
         env.Append(CPPDEFINES=["GODOT_PS5_AUDIOOUT"])
+    if os.environ.get("GODOT_PS5_NATIVE_VULKAN") == "1":
+        if os.environ.get("GODOT_PS5_DISPLAY_EXPERIMENT") != "1":
+            print_error("PS5 native Vulkan requires DisplayServer opt-in")
+            raise SystemExit(2)
+        env.Append(CPPDEFINES=["GODOT_PS5_NATIVE_VULKAN", "VULKAN_ENABLED", "RD_ENABLED", "USE_VOLK"])
     if os.environ.get("GODOT_PS5_NATIVE_GLES3") == "1":
         if os.environ.get("GODOT_PS5_DISPLAY_EXPERIMENT") != "1" or os.environ.get("GODOT_PS5_GLES3_ARCHIVES") != "1":
             print_error("PS5 native GLES3 requires GLES3 archives + DisplayServer opt-in")

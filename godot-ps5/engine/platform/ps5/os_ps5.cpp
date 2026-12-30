@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Native Godot runtime + DualSense. Graphics remain opt-in and experimental.
 #include "os_ps5.h"
-#ifdef GODOT_PS5_NATIVE_GLES3
+#if defined(GODOT_PS5_NATIVE_GLES3) || defined(GODOT_PS5_NATIVE_VULKAN)
 #include <atomic>
 #include <time.h>
 extern "C" int sceKernelUsleep(unsigned int);
@@ -91,7 +91,7 @@ String OS_PS5::get_cache_path() const { return "/data/GodotPS5/cache"; }
 String OS_PS5::get_user_data_dir(const String &user) const {
     return String("/data/GodotPS5/userdata").path_join(user.validate_filename());
 }
-#ifdef GODOT_PS5_NATIVE_GLES3
+#if defined(GODOT_PS5_NATIVE_GLES3) || defined(GODOT_PS5_NATIVE_VULKAN)
 void OS_PS5::delay_usec(uint32_t p_usec) const {
     // FreeBSD libc nanosleep is unverified in the PS5 sandbox. The native
     // kernel import handles microsecond delays; retain the Unix fallback if
