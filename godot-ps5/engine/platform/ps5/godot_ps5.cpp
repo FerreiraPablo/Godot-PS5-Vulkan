@@ -6,6 +6,7 @@
 #include "main/main.h"
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <string>
 #if defined(GODOT_PS5_NATIVE_GLES3) || defined(GODOT_PS5_NATIVE_VULKAN)
 #include <fcntl.h>
@@ -15,7 +16,11 @@ extern "C" int sceKernelClose(int);
 // Optional controlled A/B only. Normal users retain native AudioOut.
 // Exact file content "dummy" switches to Godot's built-in Dummy driver.
 static bool m18_dummy_audio_requested() {
-    const int fd=sceKernelOpen("/data/GodotPS5/m18_audio_mode.txt",O_RDONLY|O_NOFOLLOW,0);
+    const char *env = std::getenv("GODOT_PS5_DATA_DIR");
+    const std::string root = (env && std::strncmp(env, "/data/", 6) == 0 && env[6] != '\0' && !std::strstr(env, ".."))
+        ? std::string(env) : std::string("/data/GodotPS5");
+    const std::string path = root + "/m18_audio_mode.txt";
+    const int fd=sceKernelOpen(path.c_str(),O_RDONLY|O_NOFOLLOW,0);
     if(fd<0)return false;
     char buf[17]{};
     const long n=sceKernelRead(fd,buf,sizeof(buf));

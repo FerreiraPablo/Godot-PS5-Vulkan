@@ -144,7 +144,32 @@ bash godot-ps5/scripts/link_vulkan_app.sh
 ```
 This outputs `build/PPSA99849/` and `build/PPSA99849.zip` (with `eboot.bin` and `libc.prx` signed and verified).
 
-### 4. Optional: Build a PS5 Debug FPKG
+### 4. Building a Standalone Game Package (Embedded `.pck` + Isolated Data Dir)
+You can package your own Godot 4.7.x game as a self-contained PS5 title that skips `/data/GodotPS5/launch.txt`, boots its embedded `.pck` directly from `/app0/assets/godot/`, and stores its saves & shader cache in its own `/data/<Game>` folder:
+
+```bash
+# Prepare validated 512x512 icon0.png and 3840x2160 BC7 DDS pic0.dds / pic1.dds
+bash ~/ps5-vulkan-build/PS5_Vulkan/tools/prepare-assets.sh \
+  --icon /path/to/icon.png \
+  --selection-background /path/to/home-4k.png \
+  --launch-background /path/to/splash-4k.png \
+  --output-directory /tmp/mygame_sce_sys
+
+# Link, sign, and package standalone title
+TITLE_ID=PPSA99884 \
+CONTENT_ID=UP9000-PPSA99884_00-MYGAME0000000000 \
+TITLE_NAME="My Game" \
+DATA_DIR=/data/MyGame \
+EMBED_PCK=/path/to/MyGame.pck \
+EMBED_PCK_NAME=mygame.pck \
+APP_ICON=/tmp/mygame_sce_sys/icon0.png \
+APP_PIC0=/tmp/mygame_sce_sys/pic0.dds \
+APP_PIC1=/tmp/mygame_sce_sys/pic1.dds \
+OUT_DIR=/path/to/out \
+bash godot-ps5/scripts/link_vulkan_app.sh
+```
+
+### 5. Optional: Build a PS5 Debug FPKG
 Using [PSVIETHOA-FPKG-Builder](https://github.com/thanhsondev/PSVIETHOA-FPKG-Builder)'s `fpkg-cli`:
 ```bash
 fpkg-cli build --source build/PPSA99849 --output build/fpkg --no-sony-sdk --overwrite

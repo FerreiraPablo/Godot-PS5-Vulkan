@@ -12,6 +12,10 @@ TITLE_ID="${TITLE_ID:-PPSA99849}"
 CONTENT_ID="${CONTENT_ID:-UP9000-PPSA99849_00-GODOTPS5RUNTIME0}"
 TITLE_NAME="${TITLE_NAME:-Godot PS5 Runtime}"
 CONTENT_VERSION="${CONTENT_VERSION:-01.000.000}"
+DATA_DIR="${DATA_DIR:-/data/GodotPS5}"
+EMBED_PCK="${EMBED_PCK:-}"
+EMBED_PCK_NAME="${EMBED_PCK_NAME:-game.pck}"
+OUT_DIR="${OUT_DIR:-$FORK_ROOT/build}"
 
 sdk_root="$VK_ROOT/.deps/native/ps5-payload-sdk"
 native="$VK_ROOT/tooling/native"
@@ -62,8 +66,12 @@ t = re.sub(r'if\s*\(\s*jb_startup_mark\s*\)\s*jb_startup_mark\("[^"\n]*"\);', ''
 p.write_text(t)
 PYEOF
 
+main_defs=("-DGODOT_PS5_DATA_DIR_DEFAULT=\"$DATA_DIR\"")
+if [[ -n "$EMBED_PCK" ]]; then
+  main_defs+=("-DGODOT_PS5_STANDALONE_PCK=\"/app0/assets/godot/$EMBED_PCK_NAME\"")
+fi
 cc -std=c++20 -O2 -Wall -Wextra -fno-exceptions -fno-rtti -ffunction-sections -fdata-sections \
-  -I "$work/src" -c "$work/src/main.cpp" -o "$work/obj/main.o"
+  "${main_defs[@]}" -I "$work/src" -c "$work/src/main.cpp" -o "$work/obj/main.o"
 cc -std=c++20 -O2 -Wall -Wextra -fno-exceptions -fno-rtti -ffunction-sections -fdata-sections \
   -c "$work/src/app_crt.cpp" -o "$work/obj/app_crt.o"
 cc -std=c++20 -O2 -Wall -Wextra -fno-exceptions -fno-rtti -ffunction-sections -fdata-sections \
@@ -210,8 +218,8 @@ echo "==> Converting ELF -> PS5 eboot.elf"
   --module-sdk "$module_sdk" --companion-sdk "$companion_sdk" \
   --heap-size 0xffffffffffffffff --file-name eboot.elf
 
-app="$FORK_ROOT/build/$TITLE_ID"
-rm -rf "$app" "$FORK_ROOT/build/$TITLE_ID.zip"
+app="$OUT_DIR/$TITLE_ID"
+rm -rf "$app" "$OUT_DIR/$TITLE_ID.zip"
 mkdir -p "$app/sce_sys" "$app/sce_module" "$app/assets/godot"
 
 echo "==> Signing eboot.bin"
@@ -220,7 +228,7 @@ cp "$VK_ROOT/runtime/libc.prx" "$app/sce_module/libc.prx"
 "$tool" self --inspect --file "$app/sce_module/libc.prx"
 "$tool" self --inspect --file "$app/eboot.bin"
 
-# Icon & param.json
+# Icon, optional 4K BC7 splash screens (pic0.dds + pic1.dds), & param.json
 if [[ -n "${APP_ICON:-}" && -f "$APP_ICON" ]]; then
   cp "$APP_ICON" "$app/sce_sys/icon0.png"
 elif [[ -f "$FORK_ROOT/godot-ps5/assets/icon0.png" ]]; then
@@ -228,6 +236,11 @@ elif [[ -f "$FORK_ROOT/godot-ps5/assets/icon0.png" ]]; then
 elif [[ -f "$VK_ROOT/sce_sys/icon0.png" ]]; then
   cp "$VK_ROOT/sce_sys/icon0.png" "$app/sce_sys/icon0.png"
 fi
+if [[ -n "${APP_PIC0:-}" && -f "$APP_PIC0" && -n "${APP_PIC1:-}" && -f "$APP_PIC1" ]]; then
+  cp "$APP_PIC0" "$app/sce_sys/pic0.dds"
+  cp "$APP_PIC1" "$app/sce_sys/pic1.dds"
+fi
+bash "$VK_ROOT/tools/validate-assets.sh" "$app/sce_sys"
 
 python3 - "$VK_ROOT/sce_sys/param-radv.json" "$app/sce_sys/param.json" "$TITLE_ID" "$CONTENT_ID" "$TITLE_NAME" "$CONTENT_VERSION" << 'PYEOF'
 import json, sys
@@ -239,12 +252,14 @@ p["localizedParameters"] = {"defaultLanguage": "en-US", "en-US": {"titleName": n
 Path(dst).write_text(json.dumps(p, indent=2) + "\n")
 PYEOF
 
-if [[ -f "$FORK_ROOT/godot-ps5/samples/pong-smoke/pong.pck" ]]; then
+if [[ -n "$EMBED_PCK" ]]; then
+  cp "$EMBED_PCK" "$app/assets/godot/$EMBED_PCK_NAME"
+elif [[ -f "$FORK_ROOT/godot-ps5/samples/pong-smoke/pong.pck" ]]; then
   cp "$FORK_ROOT/godot-ps5/samples/pong-smoke/pong.pck" "$app/assets/godot/visual-smoke.pck"
 fi
 
 # Zip folder
-python3 - "$FORK_ROOT/build" "$TITLE_ID" << 'PYEOF'
+python3 - "$OUT_DIR" "$TITLE_ID" << 'PYEOF'
 import os, sys, zipfile
 from pathlib import Path
 b, tid = Path(sys.argv[1]), sys.argv[2]

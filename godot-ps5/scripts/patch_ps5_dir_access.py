@@ -16,14 +16,26 @@ INCLUDES = r'''
 #if defined(PS5_ENABLED)
 #include <fcntl.h>
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
 extern "C" int sceKernelOpen(const char*, int, int);
 extern "C" int sceKernelClose(int);
 extern "C" int sceKernelMkdir(const char*, int);
 
+static String ps5_dir_data_root() {
+    const char *env = std::getenv("GODOT_PS5_DATA_DIR");
+    if (env && std::strncmp(env, "/data/", 6) == 0 && env[6] != '\0' && !std::strstr(env, "..")) {
+        return String(env);
+    }
+    return "/data/GodotPS5";
+}
+
 // Never use the untrusted global libc current directory on PS5.
 // Only expose the app sandbox, dedicated data root and known USB mounts.
 static bool ps5_dir_mount(const String &path) {
+    const String data_root = ps5_dir_data_root();
     return path == "/app0" || path.begins_with("/app0/") ||
+           path == data_root || path.begins_with(data_root + "/") ||
            path == "/data/GodotPS5" || path.begins_with("/data/GodotPS5/") ||
            path == "/mnt/usb0" || path.begins_with("/mnt/usb0/") ||
            path == "/mnt/usb1" || path.begins_with("/mnt/usb1/") ||
@@ -62,7 +74,8 @@ NATIVE_METHODS = {
     "Error DirAccessUnix::make_dir(String p_dir) {": r'''
     if (p_dir.is_relative_path()) p_dir = current_dir.path_join(p_dir);
     p_dir = fix_path(p_dir);
-    if (!p_dir.begins_with("/data/GodotPS5/")) return ERR_CANT_CREATE;
+    const String data_root = ps5_dir_data_root();
+    if (!p_dir.begins_with(data_root + "/") && !p_dir.begins_with("/data/GodotPS5/")) return ERR_CANT_CREATE;
     if (ps5_dir_exists_native(p_dir)) return ERR_ALREADY_EXISTS;
     const CharString c = p_dir.utf8();
     const int rc = sceKernelMkdir(c.get_data(), 0755);

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Native Godot runtime + DualSense. Graphics remain opt-in and experimental.
 #include "os_ps5.h"
+#include <cstdlib>
+#include <cstring>
 #if defined(GODOT_PS5_NATIVE_GLES3) || defined(GODOT_PS5_NATIVE_VULKAN)
 #include <atomic>
 #include <time.h>
@@ -85,11 +87,18 @@ Error OS_PS5::set_cwd(const String &path) {
 }
 String OS_PS5::get_identifier() const { return "ps5"; }
 String OS_PS5::get_name() const { return "PS5 Homebrew"; }
-String OS_PS5::get_config_path() const { return "/data/GodotPS5/config"; }
-String OS_PS5::get_data_path() const { return "/data/GodotPS5"; }
-String OS_PS5::get_cache_path() const { return "/data/GodotPS5/cache"; }
+static String ps5_data_root() {
+    const char *env = std::getenv("GODOT_PS5_DATA_DIR");
+    if (env && std::strncmp(env, "/data/", 6) == 0 && env[6] != '\0' && !std::strstr(env, "..")) {
+        return String(env);
+    }
+    return "/data/GodotPS5";
+}
+String OS_PS5::get_config_path() const { return ps5_data_root().path_join("config"); }
+String OS_PS5::get_data_path() const { return ps5_data_root(); }
+String OS_PS5::get_cache_path() const { return ps5_data_root().path_join("cache"); }
 String OS_PS5::get_user_data_dir(const String &user) const {
-    return String("/data/GodotPS5/userdata").path_join(user.validate_filename());
+    return ps5_data_root().path_join("userdata").path_join(user.validate_filename());
 }
 #if defined(GODOT_PS5_NATIVE_GLES3) || defined(GODOT_PS5_NATIVE_VULKAN)
 void OS_PS5::delay_usec(uint32_t p_usec) const {

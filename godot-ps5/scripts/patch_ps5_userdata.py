@@ -27,8 +27,10 @@ NATIVE = r"""void OS::ensure_user_data_dir() {
 	const String dd = get_user_data_dir();
 	const CharString utf8 = dd.utf8();
 	const char *requested = utf8.get_data();
-	constexpr char root[] = "/data/GodotPS5";
-	constexpr size_t root_len = sizeof(root) - 1;
+	const char *env_root = std::getenv("GODOT_PS5_DATA_DIR");
+	const char *root = (env_root && std::strncmp(env_root, "/data/", 6) == 0 && env_root[6] != '\0' && !std::strstr(env_root, ".."))
+			? env_root : "/data/GodotPS5";
+	const size_t root_len = std::strlen(root);
 	const size_t count = std::strlen(requested);
 	if (count < root_len || count >= 768 || std::memcmp(requested, root, root_len) != 0 ||
 			(requested[root_len] != '\0' && requested[root_len] != '/') ||
@@ -77,6 +79,7 @@ NATIVE = r"""void OS::ensure_user_data_dir() {
 INCLUDE_ANCHOR = '#include "os.h"'
 INCLUDES = r'''#if defined(PS5_ENABLED)
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <fcntl.h>
 extern "C" int sceKernelMkdir(const char *, int);
